@@ -42,7 +42,7 @@ Every plugin should run the shared Common lint/parity gates in the Gitea-primary
 
 ## 5. Packaging & release
 
-1. Collect the `src/<Plugin>/artifacts/packages/<plugin-id>-<version>-net8.0.zip` file.
+1. Collect the `src/<Plugin>/artifacts/packages/<plugin-id>-<version>-net10.0.zip` file.
 2. Attach to the release alongside changelog entries and validation logs.
 3. Update the shared `plugins-platform` (if you maintain one) with the new commit hash so downstream automation can consume it.
 

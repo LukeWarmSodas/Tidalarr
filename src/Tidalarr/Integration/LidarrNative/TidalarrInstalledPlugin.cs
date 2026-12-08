@@ -29,5 +29,5 @@ public sealed class TidalarrInstalledPlugin : NzbDrone.Core.Plugins.Plugin
 {
     public override string Name => "Tidalarr";
     public override string Owner => "RicherTunes";
-    public override string GithubUrl => "https://github.com/RicherTunes/Tidalarr";
+    public override string GithubUrl => "https://github.com/LukeWarmSodas/Tidalarr";
 }

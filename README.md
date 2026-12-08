@@ -1,9 +1,9 @@
 # Tidalarr
 
-Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from the [Tidal](https://tidal.com) streaming service. It ships as a single merged DLL (`Lidarr.Plugin.Tidalarr.dll`) targeting `net8.0`.
+Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from the [Tidal](https://tidal.com) streaming service. It ships as a single merged DLL (`Lidarr.Plugin.Tidalarr.dll`) targeting `net10.0`.
 
-- **Version**: 1.2.9
-- **Repository**: <https://github.com/RicherTunes/Tidalarr>
+- **Version**: 1.3.1
+- **Repository**: <https://github.com/LukeWarmSodas/Tidalarr>
 - **License**: [MIT](LICENSE)
 
 **Who is this for?** Lidarr users with a Tidal HiFi or HiFi Plus subscription who want automatic, high-quality audio imports. The plugin handles search, download, format conversion, metadata, and lyrics — all from within the Lidarr UI.
@@ -21,15 +21,15 @@ Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio
 
 ## Built on Lidarr.Plugin.Common
 
-Tidalarr builds on the shared [Lidarr.Plugin.Common](https://github.com/RicherTunes/Lidarr.Plugin.Common) library (vendored at `ext/Lidarr.Plugin.Common`). Foundation topics — architecture, extension points, shared helpers, and submodule versioning — are documented in **Common's wiki**, not duplicated here:
+Tidalarr builds on the shared [Lidarr.Plugin.Common](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common) library (vendored at `ext/Lidarr.Plugin.Common`). Foundation topics — architecture, extension points, shared helpers, and submodule versioning — are documented in **Common's wiki**, not duplicated here:
 
 | Common wiki page | Why follow it |
 |---|---|
-| [Home](https://github.com/RicherTunes/Lidarr.Plugin.Common/blob/main/wiki/Home.md) | Overview of the shared library and the five-plugin ecosystem |
-| [Architecture Overview](https://github.com/RicherTunes/Lidarr.Plugin.Common/blob/main/wiki/Architecture-Overview.md) | Base classes, DI container, and the plugin lifecycle that Tidalarr inherits |
-| [SDK and Extension Points](https://github.com/RicherTunes/Lidarr.Plugin.Common/blob/main/wiki/SDK-and-Extension-Points.md) | How to extend `BaseStreamingIndexer`, `BaseStreamingDownloadClient`, and other service interfaces |
-| [Shared Helpers Catalog](https://github.com/RicherTunes/Lidarr.Plugin.Common/blob/main/wiki/Shared-Helpers-Catalog.md) | Ready-made utilities (caching, auth gates, health probes, lyrics enrichment) that Tidalarr consumes |
-| [Versioning and Submodule Pinning](https://github.com/RicherTunes/Lidarr.Plugin.Common/blob/main/wiki/Versioning-and-Submodule-Pinning.md) | How `ext-common-sha.txt` and the gitlink stay in sync (re-pin manually; no scheduled auto-bump) |
+| [Home](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common/blob/main/wiki/Home.md) | Overview of the shared library and the five-plugin ecosystem |
+| [Architecture Overview](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common/blob/main/wiki/Architecture-Overview.md) | Base classes, DI container, and the plugin lifecycle that Tidalarr inherits |
+| [SDK and Extension Points](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common/blob/main/wiki/SDK-and-Extension-Points.md) | How to extend `BaseStreamingIndexer`, `BaseStreamingDownloadClient`, and other service interfaces |
+| [Shared Helpers Catalog](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common/blob/main/wiki/Shared-Helpers-Catalog.md) | Ready-made utilities (caching, auth gates, health probes, lyrics enrichment) that Tidalarr consumes |
+| [Versioning and Submodule Pinning](https://github.com/LukeWarmSodas/Lidarr.Plugin.Common/blob/main/wiki/Versioning-and-Submodule-Pinning.md) | How `ext-common-sha.txt` and the gitlink stay in sync (re-pin manually; no scheduled auto-bump) |
 
 **Ecosystem contract:**
 
@@ -41,12 +41,12 @@ Tidalarr builds on the shared [Lidarr.Plugin.Common](https://github.com/RicherTu
 
 ### Prerequisites
 
-- Lidarr **v3.1.2.4913** or higher on the **plugins/nightly branch** (`.NET 8` image, e.g. `pr-plugins-3.1.2.4913`). The declared minimum is checked against the package's compiled host references.
+- Lidarr **v4.0.0.5260** or higher on the **nightly branch** using .NET 10 (for Docker, `lscr.io/linuxserver/lidarr:nightly` or `ghcr.io/hotio/lidarr:nightly`). The declared minimum is checked against the package's compiled host references.
 - A Tidal subscription (HiFi or HiFi Plus for lossless/hi-res quality).
 
 ### Install via the Lidarr UI
 
-1. **Settings → Plugins** → paste `https://github.com/RicherTunes/Tidalarr` → **Install** → restart Lidarr.
+1. **Settings → Plugins** → paste `https://github.com/LukeWarmSodas/Tidalarr` → **Install** → restart Lidarr.
 2. Add **Tidalarr** under **Settings → Indexers** and **Settings → Download Clients**.
 3. Complete the Tidal OAuth 2.0 PKCE sign-in from the plugin settings.
 
@@ -110,7 +110,7 @@ Tidalarr suppresses these automatically:
 
 ```bash
 # Clone with submodules
-git clone --recursive https://github.com/RicherTunes/Tidalarr.git
+git clone --recursive https://github.com/LukeWarmSodas/Tidalarr.git
 
 # Restore and build
 dotnet restore Tidalarr.sln
@@ -167,7 +167,7 @@ src/Tidalarr/
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history (Keep a Changelog format) |
 | [`CLAUDE.md`](CLAUDE.md) | Full development guide for contributors and automation |
 | [`docs/hostbridge-integration.md`](docs/hostbridge-integration.md) | Host bridge wiring guide |
-| [`docs/TFM_RATIONALE.md`](docs/TFM_RATIONALE.md) | Why the core plugin and CLI target `net8.0` |
+| [`docs/TFM_RATIONALE.md`](docs/TFM_RATIONALE.md) | Why the core plugin and CLI target `net10.0` |
 | [`docs/packaging-closure.md`](docs/packaging-closure.md) | Plugin packaging validation |
 | [`docs/ci-gates-verification.md`](docs/ci-gates-verification.md) | CI gate details |
 | [`docs/SETTINGS-MIGRATION.md`](docs/SETTINGS-MIGRATION.md) | Settings migration notes |
@@ -187,4 +187,4 @@ Tidalarr is an independent, open-source project by RicherTunes for **educational
 
 ## Support
 
-Open a [GitHub issue](https://github.com/RicherTunes/Tidalarr/issues) with detailed logs and reproduction steps.
+Open a [GitHub issue](https://github.com/LukeWarmSodas/Tidalarr/issues) with detailed logs and reproduction steps.

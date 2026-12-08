@@ -34,8 +34,8 @@ if ($failures.Count -eq 0) {
         'Gitea CI must include a verify job, not only lint.'
     Assert-Condition ($content -match 'scripts/verify-local\.ps1') `
         'Gitea verify job must run the shared Common local-ci pipeline through scripts/verify-local.ps1.'
-    Assert-Condition ($content -match '8\.0\.x') `
-        'Gitea verify job must install/use the .NET 8 SDK.'
+    Assert-Condition ($content -match '10\.0\.x') `
+        'Gitea verify job must install/use the .NET 10 SDK.'
     Assert-Condition ($content -match 'pwsh .*scripts/verify-local\.ps1|pwsh\s+\.\/scripts\/verify-local\.ps1') `
         'Gitea verify job must invoke verify-local.ps1 with PowerShell.'
     Assert-Condition ($content -match 'run-plugin-lint-gates\.ps1') `

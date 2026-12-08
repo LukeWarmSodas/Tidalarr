@@ -7,12 +7,12 @@
     Validates that plugin package pins match host assembly versions.
 
 .PARAMETER ExtractFrom
-    Docker image tag to extract assemblies from (e.g., "pr-plugins-3.1.2.4913").
+    Docker image tag to extract assemblies from (e.g., "nightly").
     If specified, extracts fresh assemblies before checking.
 
 .PARAMETER HostAssembliesDir
     Directory containing the host assemblies to compare against.
-    Default: auto-detected from ext/Lidarr/_output/net8.0 or ext/Lidarr-docker/_output/net8.0
+    Default: auto-detected from ext/Lidarr/_output/net10.0 or ext/Lidarr-docker/_output/net10.0
 
 .PARAMETER Strict
     Exit with non-zero code on any mismatch. Use in CI pipelines.
@@ -30,7 +30,7 @@
     .\scripts\check-host-versions.ps1
 
 .EXAMPLE
-    .\scripts\check-host-versions.ps1 -ExtractFrom "pr-plugins-3.1.2.4913"
+    .\scripts\check-host-versions.ps1 -ExtractFrom "nightly"
 
 .EXAMPLE
     .\scripts\check-host-versions.ps1 -Strict -Format Json

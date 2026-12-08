@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Lidarr.Plugin.Tidalarr</AssemblyName>
     <!-- Version managed by Directory.Build.props from VERSION file -->
     <!-- Suppress unused parameter warnings for interface implementations and future-proofed parameters -->
@@ -60,9 +60,9 @@
 
   <!-- Lidarr 3.x assemblies for plugin base classes (HttpIndexerBase, DownloadClientBase) -->
   <PropertyGroup>
-    <LidarrAssembliesPath>..\..\ext\Lidarr\_output\net8.0</LidarrAssembliesPath>
+    <LidarrAssembliesPath>..\..\ext\Lidarr\_output\net10.0</LidarrAssembliesPath>
     <!-- Fallback paths for different assembly sources -->
-    <LidarrAssembliesPath Condition="!Exists('$(LidarrAssembliesPath)\Lidarr.dll') and Exists('..\..\ext\Lidarr-docker\_output\net8.0\Lidarr.dll')">..\..\ext\Lidarr-docker\_output\net8.0</LidarrAssembliesPath>
+    <LidarrAssembliesPath Condition="!Exists('$(LidarrAssembliesPath)\Lidarr.dll') and Exists('..\..\ext\Lidarr-docker\_output\net10.0\Lidarr.dll')">..\..\ext\Lidarr-docker\_output\net10.0</LidarrAssembliesPath>
   </PropertyGroup>
 
   <!-- Lidarr assembly references - Private=false prevents copying to output (provided by host) -->
@@ -102,7 +102,6 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
-    <PackageReference Include="System.Text.Json" />
     <!-- Use NuGet NLog when Lidarr's copy is unavailable OR when SkipHostBridge is enabled -->
     <PackageReference Include="NLog" Condition="!Exists('$(LidarrAssembliesPath)\NLog.dll') OR '$(SkipHostBridge)' == 'true'" ExcludeAssets="runtime;native;contentfiles;analyzers;build;buildtransitive" />
     <!-- ILRepack for merging dependencies into single plugin DLL.

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
@@ -58,19 +58,19 @@
   <!-- FluentValidation is needed by TidalModule.RegisterServices even when
        HostBridge-specific tests are excluded from the hermetic CI gate. -->
   <ItemGroup>
-    <Reference Include="FluentValidation" Condition="Exists('..\..\ext\Lidarr\_output\net8.0\FluentValidation.dll')">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\FluentValidation.dll</HintPath>
+    <Reference Include="FluentValidation" Condition="Exists('..\..\ext\Lidarr\_output\net10.0\FluentValidation.dll')">
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\FluentValidation.dll</HintPath>
       <Private>true</Private>
     </Reference>
   </ItemGroup>
   <!-- Lidarr assemblies only needed when HostBridge is included -->
   <ItemGroup Condition="'$(ExcludeHostBridge)' != 'true'">
     <Reference Include="Lidarr.Core">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\Lidarr.Core.dll</HintPath>
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\Lidarr.Core.dll</HintPath>
       <Private>true</Private>
     </Reference>
     <Reference Include="Lidarr.Common">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\Lidarr.Common.dll</HintPath>
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\Lidarr.Common.dll</HintPath>
       <Private>true</Private>
     </Reference>
   </ItemGroup>

@@ -26,8 +26,8 @@ if ($failures.Count -eq 0) {
         'CI must retain the canonical package path returned by Common New-PluginPackage.'
     Assert-Condition ($ci -notmatch 'Compress-Archive') `
         'CI must not create a second hand-rolled package with Compress-Archive.'
-    Assert-Condition ($ci -match 'Lidarr\.Plugin\.Tidalarr-v\$\(\$manifest\.version\)\.net8\.0\.zip') `
-        'CI artifact name must include the canonical plugin id, version, and net8.0 suffix.'
+    Assert-Condition ($ci -match 'Lidarr\.Plugin\.Tidalarr-v\$\(\$manifest\.version\)\.net10\.0\.zip') `
+        'CI artifact name must include the canonical plugin id, version, and net10.0 suffix.'
     Assert-Condition ($ci -match 'Copy-Item\s+-Path\s+\$pluginPackagePath\s+-Destination\s+\$packagePath') `
         'CI artifact must be copied from the package produced by New-PluginPackage.'
     Assert-Condition ($ci -notmatch 'if\s*\(\$IncludeCliTests\)\s*\{\s*throw\s*\}') `

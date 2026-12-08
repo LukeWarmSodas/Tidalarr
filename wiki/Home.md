@@ -2,7 +2,7 @@
 
 > **Canonical source:** the root [`README.md`](../README.md) is kept up to date. This wiki page may lag behind; prefer the README for the latest installation steps, configuration table, and feature list.
 
-Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from [Tidal](https://tidal.com). It ships as a single merged DLL targeting `net8.0`, built on the shared [Lidarr.Plugin.Common](https://github.com/RicherTunes/Lidarr.Plugin.Common) library.
+Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from [Tidal](https://tidal.com). It ships as a single merged DLL targeting `net10.0`, built on the shared [Lidarr.Plugin.Common](https://github.com/RicherTunes/Lidarr.Plugin.Common) library.
 
 For full details — features, installation, configuration, CLI usage, and project structure — see the **[README](../README.md)**.
 

@@ -14,7 +14,7 @@ namespace Tidalarr.Tests.Runtime;
 /// keeps only the per-plugin constants:
 ///   - container name           : tidalarr-e2e
 ///   - host port                : 8690 (single-plugin instance per CLAUDE.md)
-///   - Docker image             : pinned net8 plugins-branch tag
+///   - Docker image             : Lidarr .NET 10 nightly
 ///   - plugin mount path        : /config/plugins/RicherTunes/Tidalarr
 ///   - plugin DLL filename      : Lidarr.Plugin.Tidalarr.dll
 ///   - schema-entry substring   : "Tidal"
@@ -29,7 +29,7 @@ public sealed class TidalarrLidarrContainerFixture
     }
 
     private static LidarrContainerOptions BuildOptions() => new(
-        DockerImage: "ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913",
+        DockerImage: "ghcr.io/hotio/lidarr:nightly",
         ContainerName: "tidalarr-e2e",
         LidarrPort: 8690,
         PluginMountPath: "/config/plugins/RicherTunes/Tidalarr",
@@ -42,7 +42,7 @@ public sealed class TidalarrLidarrContainerFixture
         PluginArtifactResolver.FindPluginDll(
             repoRoot,
             "Lidarr.Plugin.Tidalarr.dll",
-            Path.Combine("src", "Tidalarr", "artifacts", "publish", "net8.0", "Release", "Lidarr.Plugin.Tidalarr.dll"),
+            Path.Combine("src", "Tidalarr", "artifacts", "publish", "net10.0", "Release", "Lidarr.Plugin.Tidalarr.dll"),
             Path.Combine("src", "Tidalarr", "bin", "Lidarr.Plugin.Tidalarr.dll"),
             Path.Combine("src", "Tidalarr", "bin", "Release", "Lidarr.Plugin.Tidalarr.dll"),
             Path.Combine("src", "Tidalarr", "bin", "Debug", "Lidarr.Plugin.Tidalarr.dll"));

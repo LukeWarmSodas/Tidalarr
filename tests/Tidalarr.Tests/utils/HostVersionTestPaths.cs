@@ -6,8 +6,8 @@ public static class HostVersionTestPaths
     {
         string[] candidates =
         [
-            Path.Combine(repoRoot, "ext", "Lidarr", "_output", "net8.0"),
-            Path.Combine(repoRoot, "ext", "Lidarr-docker", "_output", "net8.0")
+            Path.Combine(repoRoot, "ext", "Lidarr", "_output", "net10.0"),
+            Path.Combine(repoRoot, "ext", "Lidarr-docker", "_output", "net10.0")
         ];
 
         foreach (string? candidate in candidates)

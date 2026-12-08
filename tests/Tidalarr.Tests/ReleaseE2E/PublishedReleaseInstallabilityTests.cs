@@ -21,9 +21,9 @@ namespace Tidalarr.Tests.ReleaseE2E;
 /// </summary>
 public class PublishedReleaseInstallabilityTests
 {
-    private const string Owner = "RicherTunes";
+    private const string Owner = "LukeWarmSodas";
     private const string Repo = "Tidalarr";
-    private const string Framework = "net8.0";
+    private const string Framework = "net10.0";
 
     private static readonly string[] RequiredFiles =
     {

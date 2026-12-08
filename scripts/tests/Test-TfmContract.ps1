@@ -21,6 +21,8 @@ $files = @{
     CliProject = Join-Path $repoRoot 'TidalCLI\TidalCLI.csproj'
     CliDiagnosticsTests = Join-Path $repoRoot 'tests\Tidalarr.Tests\CLI\CLIDiagnosticsTests.cs'
     CliArgParsingTests = Join-Path $repoRoot 'tests\Tidalarr.Tests\CLI\CLIArgParsingTests.cs'
+    PluginProject = Join-Path $repoRoot 'src\Tidalarr\Tidalarr.csproj'
+    PluginManifest = Join-Path $repoRoot 'plugin.json'
 }
 
 foreach ($path in $files.Values) {
@@ -32,15 +34,22 @@ if ($failures.Count -eq 0) {
     $cliProject = Get-Content -Raw $files.CliProject
     $cliDiagnosticsTests = Get-Content -Raw $files.CliDiagnosticsTests
     $cliArgParsingTests = Get-Content -Raw $files.CliArgParsingTests
+    $pluginProject = Get-Content -Raw $files.PluginProject
+    $pluginManifest = Get-Content -Raw $files.PluginManifest | ConvertFrom-Json
 
-    Assert-Condition ($cliProject -match '<TargetFramework>net8\.0</TargetFramework>') `
-        'TidalCLI must target net8.0.'
+    Assert-Condition ($pluginProject -match '<TargetFramework>net10\.0</TargetFramework>') `
+        'Tidalarr plugin must target net10.0.'
+    Assert-Condition ($pluginManifest.targetFramework -eq 'net10.0') `
+        'Plugin manifest must target net10.0.'
+
+    Assert-Condition ($cliProject -match '<TargetFramework>net10\.0</TargetFramework>') `
+        'TidalCLI must target net10.0.'
     Assert-Condition ($readme -notmatch 'net9\.0') `
         'README must not describe TidalCLI as net9.0.'
     Assert-Condition ($cliDiagnosticsTests -notmatch 'net9\.0') `
-        'CLIDiagnosticsTests must resolve the CLI from the net8.0 output path.'
+        'CLIDiagnosticsTests must resolve the CLI from the net10.0 output path.'
     Assert-Condition ($cliArgParsingTests -notmatch 'net9\.0') `
-        'CLIArgParsingTests must resolve the CLI from the net8.0 output path.'
+        'CLIArgParsingTests must resolve the CLI from the net10.0 output path.'
 }
 
 if ($failures.Count -gt 0) {

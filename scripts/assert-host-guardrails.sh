@@ -5,7 +5,7 @@ set -euo pipefail
 # Usage: bash scripts/assert-host-guardrails.sh <assemblies-dir>
 #
 # Checks:
-#   1. .NET 8 runtime (via Lidarr.runtimeconfig.json)
+#   1. .NET 10 runtime (via Lidarr.runtimeconfig.json)
 #   2. FluentValidation 9.5.4.* (host-boundary package)
 
 ASSEMBLIES_DIR="${1:-}"
@@ -22,13 +22,13 @@ fi
 
 ERRORS=0
 
-# --- .NET 8 Runtime ---
+# --- .NET 10 Runtime ---
 RC="$ASSEMBLIES_DIR/Lidarr.runtimeconfig.json"
 if [[ -f "$RC" ]]; then
   if grep -qE '"version":\s*"8\.' "$RC"; then
-    echo "[guardrail] OK: Lidarr runtime targets .NET 8"
+    echo "[guardrail] OK: Lidarr runtime targets .NET 10"
   else
-    echo "::error::Lidarr runtime does NOT target .NET 8. The Docker image is likely a .NET 6 build." >&2
+    echo "::error::Lidarr runtime does NOT target .NET 10. The Docker image is likely a .NET 6 build." >&2
     cat "$RC" >&2
     ERRORS=$((ERRORS + 1))
   fi

@@ -5,7 +5,7 @@ This document captures a known-good plugin package output. The source of truth f
 ## Baseline package
 
 - Command: `./build.ps1 -Package -Configuration Release` (wraps Common's `New-PluginPackage`; CI uses the same path)
-- Output: `src/Tidalarr/artifacts/packages/tidalarr-<version>-net8.0.zip`
+- Output: `src/Tidalarr/artifacts/packages/tidalarr-<version>-net10.0.zip`
 
 ## Expected contents (current)
 

@@ -8,17 +8,17 @@ Tidalarr is a high-performance Lidarr plugin for Tidal streaming service, built 
 
 ## Runtime & Docker Image Requirements (CRITICAL)
 
-**Target framework**: `net8.0` — this plugin MUST target .NET 8.
+**Target framework**: `net10.0` — this plugin MUST target .NET 10.
 
-**Lidarr Docker image**: Use ONLY a `.NET 8` plugins-branch image for CI and local testing. The correct tag format is `pr-plugins-3.x.y.z` (net8). Example:
+**Lidarr Docker image**: Use the .NET 10 `nightly` image for CI and local testing.
 
 ```
-LIDARR_DOCKER_VERSION=pr-plugins-3.1.2.4913
+LIDARR_DOCKER_VERSION=nightly
 ```
 
-- Image: `ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913`
+- Image: `ghcr.io/hotio/lidarr:nightly`
 
-**NEVER use `pr-plugins-2.x` tags** (e.g., `pr-plugins-2.14.2.4786`) — those are .NET 6 images. Loading a .NET 8 plugin into a .NET 6 host causes `System.Runtime` assembly load failures and Lidarr crash-loops (`Could not load file or assembly 'System.Runtime, Version=8.0.0.0'`).
+Do not use old `.NET 6` plugin images. A plugin must target the same .NET major version as its Lidarr host.
 
 When bumping the Docker image tag, search the entire repo for the old tag string and update all hits (workflows, scripts, docs).
 
@@ -48,13 +48,13 @@ DryIoc's `RegisterMany` (in `NzbDrone.Common.Composition.Extensions.AutoAddServi
 
 ## Release Asset Naming (CRITICAL — controls Lidarr UI install)
 
-**Every release asset filename MUST contain the literal substring `net8.0.zip`.**
+**Every release asset filename MUST contain the literal substring `net10.0.zip`.**
 
 Lidarr's plugin install (UI "Install" on a GitHub URL) is implemented in `src/NzbDrone.Core/Plugins/PluginService.cs` on the `plugins` branch. The asset filter is:
 
 ```csharp
 release.Assets.Any(a => a.Name.Contains($"{Framework}.zip", StringComparison.OrdinalIgnoreCase))
-// where Framework = $"net{_platformInfo.Version.Major}.0"  →  "net8.0"
+// where Framework = $"net{_platformInfo.Version.Major}.0"  →  "net10.0"
 ```
 
 If no asset matches, `GetRemotePlugin` returns `null` and `InstallPluginService.Execute` silently no-ops — **the UI spinner spins forever with no error**. This is the failure mode users see as "Install button does nothing."
@@ -66,7 +66,7 @@ Other constraints the install enforces:
 - Tag parses as a version (`v1.2.3`, `1.2.3`, or `1.2.3-prerelease`)
 - Optional `Minimum Lidarr Version: X.Y.Z.W` in release body must be ≤ host version
 
-Our release zip is named `Lidarr.Plugin.Tidalarr-v<VERSION>.net8.0.zip`; `scripts/ci.ps1` copies the canonical `New-PluginPackage` output to that artifact name. Do not rename without keeping the `net8.0.zip` suffix.
+Our release zip is named `Lidarr.Plugin.Tidalarr-v<VERSION>.net10.0.zip`; `scripts/ci.ps1` copies the canonical `New-PluginPackage` output to that artifact name. Do not rename without keeping the `net10.0.zip` suffix.
 
 **Verify a release is installable:**
 
@@ -74,7 +74,7 @@ Our release zip is named `Lidarr.Plugin.Tidalarr-v<VERSION>.net8.0.zip`; `script
 gh api repos/RicherTunes/tidalarr/releases --jq '.[0] | {tag_name, draft, target_commitish, assets: [.assets[].name]}'
 ```
 
-At least one asset name must contain `net8.0.zip`.
+At least one asset name must contain `net10.0.zip`.
 
 **ALWAYS**:
 
@@ -320,7 +320,7 @@ dotnet run -- download-album <album-id>
 dotnet build --configuration Release
 
 # 2. Deploy plugin DLL (no CLI dependencies)
-cp bin/Release/net8.0/Lidarr.Plugin.Tidalarr.dll /path/to/lidarr/plugins/
+cp bin/Release/net10.0/Lidarr.Plugin.Tidalarr.dll /path/to/lidarr/plugins/
 ```
 
 ## Shared Library Integration
@@ -567,9 +567,9 @@ pwsh scripts/verify-local.ps1 -NoRestore         # Skip dotnet restore (fast ite
 pwsh scripts/verify-local.ps1 -IncludeSmoke      # + Docker smoke test (mounts plugin in Lidarr)
 ```
 
-**Prerequisites**: PowerShell 7+ (`pwsh`), .NET 8 SDK, Docker (for extract/smoke stages).
+**Prerequisites**: PowerShell 7+ (`pwsh`), .NET 10 SDK, Docker (for extract/smoke stages).
 
-The script delegates to `ext/Lidarr.Plugin.Common/scripts/local-ci.ps1`, which orchestrates the same gates as CI: host assembly extraction with .NET 8 + FV 9.5.4 guardrails, plugin packaging via `New-PluginPackage`, and packaging closure validation via `generate-expected-contents.ps1 -Check`.
+The script delegates to `ext/Lidarr.Plugin.Common/scripts/local-ci.ps1`, which orchestrates the same gates as CI: host assembly extraction with .NET 10 + FV 9.5.4 guardrails, plugin packaging via `New-PluginPackage`, and packaging closure validation via `generate-expected-contents.ps1 -Check`.
 
 ## Docker E2E Harness (wave 21)
 
@@ -601,7 +601,7 @@ wave 22.
 
 ### Pinned image
 
-`ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913` (single-plugin instance on host
+`ghcr.io/hotio/lidarr:nightly` (single-plugin instance on host
 port `8690` per the multi-plugin guidance in this file). The tag is sourced
 from `scripts/verify-local.ps1`'s `LidarrDockerVersion`. Bump in one place.
 

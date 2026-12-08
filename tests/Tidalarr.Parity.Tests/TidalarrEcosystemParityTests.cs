@@ -58,16 +58,16 @@ public class TidalarrEcosystemParityTests : EcosystemParityTestBase
     [Fact] public void DirectoryPackagesProps_EnablesCPM_Test() => Assert.True(DirectoryPackagesProps_EnablesCPM().Passed, string.Join("; ", DirectoryPackagesProps_EnablesCPM().Errors));
     [Fact] public void DirectoryPackagesProps_HostVersionsMatchCanonical_Test() => Assert.True(DirectoryPackagesProps_HostVersionsMatchCanonical().Passed, string.Join("; ", DirectoryPackagesProps_HostVersionsMatchCanonical().Errors));
     [Fact] public void PluginJson_HasAllRequiredFields_Test() => Assert.True(PluginJson_HasAllRequiredFields().Passed, string.Join("; ", PluginJson_HasAllRequiredFields().Errors));
-    [Fact] public void PluginJson_TargetFramework_IsNet8_Test() => Assert.True(PluginJson_TargetFramework_IsNet8().Passed, string.Join("; ", PluginJson_TargetFramework_IsNet8().Errors));
+    [Fact] public void PluginJson_TargetFramework_IsSupported_Test() => Assert.True(PluginJson_TargetFramework_IsSupported().Passed, string.Join("; ", PluginJson_TargetFramework_IsSupported().Errors));
     [Fact] public void PluginJson_HasCommonVersion_Test() => Assert.True(PluginJson_HasCommonVersion().Passed, string.Join("; ", PluginJson_HasCommonVersion().Errors));
     [Fact] public void PluginJson_HasAuthor_Test() => Assert.True(PluginJson_HasAuthor().Passed, string.Join("; ", PluginJson_HasAuthor().Errors));
     [Fact] public void PluginJson_HasLicense_Test() => Assert.True(PluginJson_HasLicense().Passed, string.Join("; ", PluginJson_HasLicense().Errors));
     [Fact] public void PluginJson_HasTags_Test() => Assert.True(PluginJson_HasTags().Passed, string.Join("; ", PluginJson_HasTags().Errors));
     [Fact] public void PluginJson_HasRootNamespace_Test() => Assert.True(PluginJson_HasRootNamespace().Passed, string.Join("; ", PluginJson_HasRootNamespace().Errors));
     [Fact] public void PluginJson_NoNonStandardFields_Test() => Assert.True(PluginJson_NoNonStandardFields().Passed, string.Join("; ", PluginJson_NoNonStandardFields().Errors));
-    [Fact] public void ManifestJson_TargetFramework_IsNet8_Test() => Assert.True(ManifestJson_TargetFramework_IsNet8().Passed, string.Join("; ", ManifestJson_TargetFramework_IsNet8().Errors));
+    [Fact] public void ManifestJson_TargetFramework_IsSupported_Test() => Assert.True(ManifestJson_TargetFramework_IsSupported().Passed, string.Join("; ", ManifestJson_TargetFramework_IsSupported().Errors));
     [Fact] public void GlobalJson_Exists_Test() => Assert.True(GlobalJson_Exists().Passed, string.Join("; ", GlobalJson_Exists().Errors));
-    [Fact] public void GlobalJson_SdkVersion_Is8_0_100_Test() => Assert.True(GlobalJson_SdkVersion_Is8_0_100().Passed, string.Join("; ", GlobalJson_SdkVersion_Is8_0_100().Errors));
+    [Fact] public void GlobalJson_SdkVersion_IsSupported_Test() => Assert.True(GlobalJson_SdkVersion_IsSupported().Passed, string.Join("; ", GlobalJson_SdkVersion_IsSupported().Errors));
 
     // ---- Documented overrides ---------------------------------------------------------
     //

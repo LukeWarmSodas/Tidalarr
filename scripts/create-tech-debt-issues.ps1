@@ -8,8 +8,8 @@ param(
 Creates GitHub issues for prioritized tech-debt items using the GitHub CLI.
 
 .USAGE
-  ./scripts/create-tech-debt-issues.ps1 -Repo RicherTunes/Tidalarr
-  ./scripts/create-tech-debt-issues.ps1 -Repo RicherTunes/Tidalarr -DryRun
+  ./scripts/create-tech-debt-issues.ps1 -Repo LukeWarmSodas/Tidalarr
+  ./scripts/create-tech-debt-issues.ps1 -Repo LukeWarmSodas/Tidalarr -DryRun
 
 .REQUIRES
   - gh CLI authenticated with 'repo' scope
@@ -64,7 +64,7 @@ References: src/Tidalarr/Integration/PathValidationExtensions.cs
 Context: Prevent host assemblies from leaking into plugin zip.
 
 Acceptance:
-- [ ] CI job runs `build.ps1 -Package` for net8.0.
+- [ ] CI job runs `build.ps1 -Package` for net10.0.
 - [ ] Fails if zip contains disallowed assemblies (allowlist: `Lidarr.Plugin.Tidalarr.dll`, `Lidarr.Plugin.Common.dll`).
 References: CLI packaging test (Trait scope=cli)
 '@;
@@ -83,9 +83,9 @@ References: src/Tidalarr/Integration/*Settings.cs, src/Tidalarr.HostBridge/Setti
     Labels = @('tech-debt')
   }
   ,@{
-    Title = 'docs(tfms): keep plugin and CLI net8.0 rationale current';
+    Title = 'docs(tfms): keep plugin and CLI net10.0 rationale current';
     Body = @'
-Context: The plugin and CLI now both target net8.0 to match the Lidarr host runtime and avoid extra SDK requirements.
+Context: The plugin and CLI now both target net10.0 to match the Lidarr host runtime and avoid extra SDK requirements.
 
 Acceptance:
 - [ ] Keep the short doc/rationale current and document any future TFM migration criteria.

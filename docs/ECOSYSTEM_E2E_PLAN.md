@@ -9,7 +9,7 @@ Prove that **Tidalarr + Qobuzarr** can co-exist in the same Lidarr Docker instan
 3. **Download** (optional, credential-gated; verifies files appear on disk)
 
 ## Baseline
-- Lidarr Docker tag (plugins branch, net8 host): `ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913`
+- Lidarr Docker tag (nightly branch, net10 host): `ghcr.io/hotio/lidarr:nightly`
 - Default gate for CI: **Basic gate only** (no secrets required)
 - Credential-gated: **Medium/Full gates** (require secrets; run via `workflow_dispatch`)
 
@@ -58,7 +58,7 @@ Prove that **Tidalarr + Qobuzarr** can co-exist in the same Lidarr Docker instan
 ## Known Blocker: Multi-Plugin Host Bug (Upstream Lidarr)
 If schema loading fails only when *both* plugins are present (but each plugin works alone), this is likely the upstream Lidarr plugin-loader bug (AssemblyLoadContext collected/unloaded too early).
 
-- Track the upstream host fix and bump the Docker tag once a `pr-plugins-*` image includes it.
+- Track the upstream host fix and update the nightly image used for validation.
 - For local validation ahead of a published image, run the common harness with a host override mount (see `lidarr.plugin.common/docs/MULTI_PLUGIN_SMOKE_TEST.md`).
 
 ## Test/CLI Reliability Notes (Tech Debt Guardrails)
@@ -69,7 +69,7 @@ These are the typical failure modes seen during ecosystem work:
 
 ### CLI Failure Triage (when tests fail)
 When `TidalCLI/` or CLI-driven tests fail, treat it as a compatibility surface:
-1. Confirm the CLI and plugin target the same .NET runtime (net8.0 for the plugins host).
+1. Confirm the CLI and plugin target the same .NET runtime (net10.0 for the plugins host).
 2. Ensure CLI tests do not implicitly require Lidarr host assemblies unless explicitly marked as integration.
 3. Prefer end-to-end harness validation (Docker + API schema + gated flows) over unit tests that reflect private implementation details.
 

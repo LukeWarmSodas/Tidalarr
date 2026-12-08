@@ -39,7 +39,7 @@ if (-not $moduleVersion) {
     throw "VERSION file is empty"
 }
 
-$hostVersionTarget = '3.1.2.4913'
+$hostVersionTarget = '4.0.0.5260'
 $apiMajorPattern = '^1\.x$'
 
 $errors = @()

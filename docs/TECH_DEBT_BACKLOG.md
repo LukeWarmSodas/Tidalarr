@@ -32,7 +32,7 @@ This document tracks actionable tech-debt items with acceptance criteria.
 1) Packaging dependency-closure CI gate
 
 - Criteria:
-  - [ ] CI job runs `build.ps1 -Package` for net8.0.
+  - [ ] CI job runs `build.ps1 -Package` for net10.0.
   - [ ] Fails if zip contains disallowed host assemblies (allowed: `Lidarr.Plugin.Tidalarr.dll` + `plugin.json`; `Lidarr.Plugin.Common.dll` must NOT be present — it is ILRepack-merged into the plugin DLL).
 
 1) Reduce settings duplication
@@ -45,7 +45,7 @@ This document tracks actionable tech-debt items with acceptance criteria.
 ## Medium Priority
 
 - Multi-target TFMs rationale
-  - [x] Core now targets net8.0 to match the Lidarr plugins-branch host. See docs/TFM_RATIONALE.md (updated).
+  - [x] Core now targets net10.0 to match the Lidarr plugins-branch host. See docs/TFM_RATIONALE.md (updated).
 - Diagnostics JSON contract
   - [ ] Add snapshot tests for CFG000/IX200/DL100 shapes.
   - [ ] Document schema fields/ids in docs.

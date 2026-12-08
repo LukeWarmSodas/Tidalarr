@@ -12,7 +12,7 @@ These checks build and package the Tidalarr plugin and verify that the produced 
 Gitea is the authoritative CI surface. `.gitea/workflows/ci.yml` runs three required policy/build jobs on PRs and `main` pushes. The repo also carries `.github/workflows/ci.yml` as a guarded GitHub mirror; Common's ecosystem CI contract enforces that there is exactly one guarded mirror workflow.
 
 - `secret-scan` downloads the pinned Gitleaks release, verifies the archive checksum, and runs `gitleaks detect --redact --exit-code 1`.
-- `lint` initializes the Common submodule, verifies `ext-common-sha.txt` matches the submodule gitlink, installs .NET 8, and runs Common's shared plugin lint runner (`run-plugin-lint-gates.ps1`) without fallback lint subsets or skip switches.
+- `lint` initializes the Common submodule, verifies `ext-common-sha.txt` matches the submodule gitlink, installs .NET 10, and runs Common's shared plugin lint runner (`run-plugin-lint-gates.ps1`) without fallback lint subsets or skip switches.
 - `verify` depends on `lint` and `secret-scan` and runs `./scripts/verify-local.ps1`, which extracts host assemblies, builds, packages through Common's `New-PluginPackage`, validates package closure, and runs the hermetic test subset.
 
 Developers can run the same local path through `scripts/ci.ps1` or `scripts/verify-local.ps1`.

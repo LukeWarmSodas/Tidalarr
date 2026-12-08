@@ -11,7 +11,7 @@ param(
     [switch]$Package,
     [switch]$VerboseOutput,
     [switch]$UsePrebuiltAssemblies,
-    [string]$LidarrVersion = "3.1.2.4913",
+    [string]$LidarrVersion = "4.0.0.5260",
     [switch]$SkipHostBridge,
     [switch]$Help
 )
@@ -184,7 +184,7 @@ if (-not $NoBuild) {
         $packagePath = New-PluginPackage `
             -Csproj $pluginProject `
             -Manifest $manifestPath `
-            -Framework 'net8.0' `
+            -Framework 'net10.0' `
             -Configuration $Configuration `
             -ResolveEntryPoints
         Write-Host "✅ Package created: $packagePath" -ForegroundColor Green

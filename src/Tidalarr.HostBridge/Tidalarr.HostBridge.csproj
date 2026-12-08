@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Tidalarr.HostBridge</AssemblyName>
@@ -10,17 +10,17 @@
 
   <ItemGroup>
     <Reference Include="Lidarr.Core">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\Lidarr.Core.dll</HintPath>
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\Lidarr.Core.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Lidarr.Common">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\Lidarr.Common.dll</HintPath>
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\Lidarr.Common.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <!-- Host's FluentValidation 9.x - needed for NzbDroneValidationResult construction.
          Must use host's assembly (not NuGet FV 11) to avoid type mismatch at runtime. -->
     <Reference Include="FluentValidation">
-      <HintPath>..\..\ext\Lidarr\_output\net8.0\FluentValidation.dll</HintPath>
+      <HintPath>..\..\ext\Lidarr\_output\net10.0\FluentValidation.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

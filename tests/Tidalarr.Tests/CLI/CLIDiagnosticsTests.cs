@@ -163,10 +163,10 @@ public class CLIDiagnosticsTests
                 return new CliResult(-1, string.Empty, "dotnet build failed");
             }
         }
-        string cliDll = Path.Combine(RepoRoot, "TidalCLI", "bin", "Release", "net8.0", "TidalCLI.dll");
+        string cliDll = Path.Combine(RepoRoot, "TidalCLI", "bin", "Release", "net10.0", "TidalCLI.dll");
 
         // Ensure host shim assemblies are present for settings types that reference NzbDrone.*
-        string hostOutput = Path.Combine(RepoRoot, "ext", "Lidarr", "_output", "net8.0");
+        string hostOutput = Path.Combine(RepoRoot, "ext", "Lidarr", "_output", "net10.0");
         if (Directory.Exists(hostOutput))
         {
             foreach (string? dll in new[] { "Lidarr.Core.dll", "Lidarr.Common.dll" })

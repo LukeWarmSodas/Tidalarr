@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Retarget the plugin and build artifacts to .NET 10 for Lidarr nightly, while keeping the forked Common library multi-targeted for .NET 8 and .NET 10.
+- Require Lidarr 4.0.0.5260 or later and align host assembly extraction and runtime smoke configuration with the nightly image.
+- Set the fork's package metadata and plugin update URL to LukeWarmSodas/Tidalarr; preserve RicherTunes attribution and the existing plugin folder owner.
+
 - Pin `ext/Lidarr.Plugin.Common` to `48e0b39c45f9edfe2a3cf38c9c298ce2c61ad5ca` to adopt Common strict-JSON Retry-After body-hint resolver and bounded full-body display (Common PR #142, 48e0b39c); plugin source remains unchanged.
 
 - Pin `ext/Lidarr.Plugin.Common` and `ext-common-sha.txt` to Common `89222b4060814f8f683227f722d9bf9b1690b1f1` for the H3 runtime-cache capacity-callback fix; plugin source remains unchanged.

@@ -31,7 +31,7 @@ public sealed class TidalarrPluginLoadFixture : IAsyncLifetime
     public async Task InitializeAsync()
     {
         string buildConfiguration = Environment.GetEnvironmentVariable("TIDALARR_TEST_CONFIGURATION") ?? "Debug";
-        string targetFramework = Environment.GetEnvironmentVariable("TIDALARR_TEST_TFM") ?? "net8.0";
+        string targetFramework = Environment.GetEnvironmentVariable("TIDALARR_TEST_TFM") ?? "net10.0";
         string solutionRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
 
         // Prefer the un-merged DLL in bin-tests/ (built by the test ProjectReference with
@@ -69,7 +69,7 @@ public sealed class TidalarrPluginLoadFixture : IAsyncLifetime
             return;
         }
 
-        string hostFallbackDirectory = Path.Combine(solutionRoot, "ext", "Lidarr", "_output", "net8.0");
+        string hostFallbackDirectory = Path.Combine(solutionRoot, "ext", "Lidarr", "_output", "net10.0");
         this.hostAssemblyDirectory = Directory.Exists(hostFallbackDirectory) ? hostFallbackDirectory : sourceDirectory;
 
         string pluginAssemblyName = "Lidarr.Plugin.Tidalarr.dll";

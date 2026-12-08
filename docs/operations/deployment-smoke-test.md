@@ -1,6 +1,6 @@
 # Deployment & Smoke Test Playbook
 
-Use this checklist whenever you cut a new Tidalarr build. It targets the Lidarr plugins branch on .NET 8 (e.g., `ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913`). See CLAUDE.md for the current Docker image tag.
+Use this checklist whenever you cut a new Tidalarr build. It targets the Lidarr nightly branch on .NET 10 (e.g., `ghcr.io/hotio/lidarr:nightly`). See CLAUDE.md for the current Docker image tag.
 
 ## 1. Run the unified CI pipeline locally (optional)
 
@@ -8,11 +8,11 @@ Use this checklist whenever you cut a new Tidalarr build. It targets the Lidarr 
 ./scripts/ci.ps1
 ```
 
-This validates host assemblies, manifest metadata, Release build and packages `artifacts/Lidarr.Plugin.Tidalarr-v<version>.net8.0.zip`.
+This validates host assemblies, manifest metadata, Release build and packages `artifacts/Lidarr.Plugin.Tidalarr-v<version>.net10.0.zip`.
 
 ## 2. Prepare your Lidarr container / host
 
-1. Ensure the target Lidarr instance is a .NET 8 plugins branch build (pr-plugins-3.x).
+1. Ensure the target Lidarr instance is a .NET 10 nightly build.
 2. Stop Lidarr or put it into maintenance mode.
 3. Locate the plugin root:
    - Docker: `/config/plugins`
@@ -26,7 +26,7 @@ This validates host assemblies, manifest metadata, Release build and packages `a
 ```powershell
 ./scripts/deploy-plugin.ps1 `
   -ContainerName lidarr `
-  -PluginZip src/Tidalarr/artifacts/packages/tidalarr-1.2.9-net8.0.zip `
+  -PluginZip src/Tidalarr/artifacts/packages/tidalarr-1.3.1-net10.0.zip `
   -PluginId tidalarr
 ```
 
@@ -35,7 +35,7 @@ The script copies the unpacked plugin into `/config/plugins/<PluginId>`, preserv
 ### Manual copy (alternative)
 
 ```powershell
-Expand-Archive -Path src/Tidalarr/artifacts/packages/tidalarr-1.2.9-net8.0.zip -DestinationPath artifacts/deploy/Tidalarr -Force
+Expand-Archive -Path src/Tidalarr/artifacts/packages/tidalarr-1.3.1-net10.0.zip -DestinationPath artifacts/deploy/Tidalarr -Force
 # Remove the existing plugin folder on the host, then copy the extracted contents in.
 ```
 
@@ -66,4 +66,4 @@ If anything fails:
 
 ## 7. Promote to production
 
-Once the smoke test passes, attach the new `Lidarr.Plugin.Tidalarr-v<version>.net8.0.zip` to the release notes alongside a short changelog and validation log excerpts.
+Once the smoke test passes, attach the new `Lidarr.Plugin.Tidalarr-v<version>.net10.0.zip` to the release notes alongside a short changelog and validation log excerpts.

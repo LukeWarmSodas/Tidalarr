@@ -22,7 +22,7 @@
        This allows PluginPack (packaging-gates CI) to build without prepare-host-stub.ps1.
        Explicit -p:SkipHostBridge=true/false always takes precedence. -->
   <PropertyGroup>
-    <SkipHostBridge Condition="'$(SkipHostBridge)' == '' AND !Exists('$(MSBuildThisFileDirectory)ext\Lidarr\_output\net8.0\Lidarr.dll') AND !Exists('$(MSBuildThisFileDirectory)ext\Lidarr-docker\_output\net8.0\Lidarr.dll')">true</SkipHostBridge>
+    <SkipHostBridge Condition="'$(SkipHostBridge)' == '' AND !Exists('$(MSBuildThisFileDirectory)ext\Lidarr\_output\net10.0\Lidarr.dll') AND !Exists('$(MSBuildThisFileDirectory)ext\Lidarr-docker\_output\net10.0\Lidarr.dll')">true</SkipHostBridge>
   </PropertyGroup>
   <PropertyGroup Condition="'$(SkipHostBridge)' == 'true'">
     <!-- Exclude LidarrNative folder from compilation (must be set before SDK implicit includes)

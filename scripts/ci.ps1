@@ -31,7 +31,7 @@ $repoRoot = Resolve-Path "$PSScriptRoot/.."
 Push-Location $repoRoot
 try {
     $commonScripts = Join-Path $repoRoot 'ext/Lidarr.Plugin.Common/scripts'
-    $hostOutput = Join-Path $repoRoot 'ext/Lidarr/_output/net8.0'
+    $hostOutput = Join-Path $repoRoot 'ext/Lidarr/_output/net10.0'
 
     if (-not (Test-Path $commonScripts)) {
         throw "Lidarr.Plugin.Common scripts directory not found at $commonScripts"
@@ -108,7 +108,7 @@ try {
         Import-Module $modulePath -Force
         $manifestPath = Join-Path $repoRoot 'plugin.json'
         $csproj = Join-Path $repoRoot 'src/Tidalarr/Tidalarr.csproj'
-        $pluginPackagePath = New-PluginPackage -Csproj $csproj -Manifest $manifestPath -Framework 'net8.0' -Configuration 'Release'
+        $pluginPackagePath = New-PluginPackage -Csproj $csproj -Manifest $manifestPath -Framework 'net10.0' -Configuration 'Release'
     } catch {
         throw "Packaging step failed: $_"
     }
@@ -183,7 +183,7 @@ try {
         }
 
         $manifest = Get-Content -Path 'plugin.json' -Raw | ConvertFrom-Json
-        $packageName = "Lidarr.Plugin.Tidalarr-v$($manifest.version).net8.0.zip"
+        $packageName = "Lidarr.Plugin.Tidalarr-v$($manifest.version).net10.0.zip"
         $packagePath = Join-Path $artifactsDir $packageName
 
         if (Test-Path $packagePath) {

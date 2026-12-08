@@ -42,7 +42,7 @@ function Invoke-ResolverBehaviorProbe {
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -97,7 +97,7 @@ var scenarioRoot = args[0];
 var pluginDllFileName = args[1];
 var projectPublishCandidate = args[2];
 var rawFallbackCandidate = args[3];
-var canonicalPublishCandidate = Path.Combine("artifacts", "publish", "net8.0", "Release", pluginDllFileName);
+var canonicalPublishCandidate = Path.Combine("artifacts", "publish", "net10.0", "Release", pluginDllFileName);
 
 CleanDirectory(scenarioRoot);
 var canonicalPublishPath = TouchRelative(scenarioRoot, canonicalPublishCandidate);
@@ -107,7 +107,7 @@ AssertPath(canonicalPublishPath, resolved, "Canonical publish artifact must win 
 
 CleanDirectory(scenarioRoot);
 TouchRelative(scenarioRoot, canonicalPublishCandidate);
-TouchRelative(scenarioRoot, Path.Combine("artifacts", "publish", "net8.0", "Release", "FluentValidation.dll"));
+TouchRelative(scenarioRoot, Path.Combine("artifacts", "publish", "net10.0", "Release", "FluentValidation.dll"));
 TouchRelative(scenarioRoot, rawFallbackCandidate);
 resolved = PluginArtifactResolver.FindPluginDll(scenarioRoot, pluginDllFileName, rawFallbackCandidate);
 AssertNull(resolved, "Dirty canonical publish artifact must fail closed instead of falling through");
@@ -142,9 +142,9 @@ if ($failures.Count -eq 0) {
     $resolverContent = Get-Content -LiteralPath $resolverPath -Raw
     $forbiddenSidecars = @((Get-Content -LiteralPath $paritySpecPath -Raw | ConvertFrom-Json).versionContract.forbiddenPackageContents)
 
-    $publishCandidate = 'Path.Combine(repoRoot, "artifacts", "publish", "net8.0", "Release", pluginDllFileName)'
+    $publishCandidate = 'Path.Combine(repoRoot, "artifacts", "publish", "net10.0", "Release", pluginDllFileName)'
     $packageCandidate = 'Path.Combine(repoRoot, "package", pluginDllFileName)'
-    $projectPublishCandidate = 'Path.Combine("src", "Tidalarr", "artifacts", "publish", "net8.0", "Release", "Lidarr.Plugin.Tidalarr.dll")'
+    $projectPublishCandidate = 'Path.Combine("src", "Tidalarr", "artifacts", "publish", "net10.0", "Release", "Lidarr.Plugin.Tidalarr.dll")'
     $rawBinCandidate = 'Path.Combine("src", "Tidalarr", "bin", "Lidarr.Plugin.Tidalarr.dll")'
 
     $publishIndex = $resolverContent.IndexOf($publishCandidate, [StringComparison]::Ordinal)
@@ -184,7 +184,7 @@ if ($failures.Count -eq 0) {
         Invoke-ResolverBehaviorProbe `
             -ResolverPath $resolverPath `
             -PluginDllFileName 'Lidarr.Plugin.Tidalarr.dll' `
-            -ProjectPublishCandidate 'src/Tidalarr/artifacts/publish/net8.0/Release/Lidarr.Plugin.Tidalarr.dll' `
+            -ProjectPublishCandidate 'src/Tidalarr/artifacts/publish/net10.0/Release/Lidarr.Plugin.Tidalarr.dll' `
             -RawFallbackCandidate 'src/Tidalarr/bin/Lidarr.Plugin.Tidalarr.dll'
     } catch {
         $failures.Add("Docker E2E resolver behavioral probe failed: $_")
