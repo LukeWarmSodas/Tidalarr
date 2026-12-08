@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Use the slash-free `net10` release tree so Lidarr can match the fork's release when checking plugins.
+
 ### Changed
+
+- Bump the fork release to 1.3.2 and point install/update metadata to the `net10` branch.
 
 - Retarget the plugin and build artifacts to .NET 10 for Lidarr nightly, while keeping the forked Common library multi-targeted for .NET 8 and .NET 10.
 - Require Lidarr 4.0.0.5260 or later and align host assembly extraction and runtime smoke configuration with the nightly image.

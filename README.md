@@ -2,8 +2,8 @@
 
 Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from the [Tidal](https://tidal.com) streaming service. It ships as a single merged DLL (`Lidarr.Plugin.Tidalarr.dll`) targeting `net10.0`.
 
-- **Version**: 1.3.1
-- **Repository**: <https://github.com/LukeWarmSodas/Tidalarr>
+- **Version**: 1.3.2
+- **Repository**: <https://github.com/LukeWarmSodas/Tidalarr/tree/net10>
 - **License**: [MIT](LICENSE)
 
 **Who is this for?** Lidarr users with a Tidal HiFi or HiFi Plus subscription who want automatic, high-quality audio imports. The plugin handles search, download, format conversion, metadata, and lyrics — all from within the Lidarr UI.
@@ -46,7 +46,7 @@ Tidalarr builds on the shared [Lidarr.Plugin.Common](https://github.com/LukeWarm
 
 ### Install via the Lidarr UI
 
-1. **Settings → Plugins** → paste `https://github.com/LukeWarmSodas/Tidalarr` → **Install** → restart Lidarr.
+1. **Settings → Plugins** → paste `https://github.com/LukeWarmSodas/Tidalarr/tree/net10` → **Install** → restart Lidarr.
 2. Add **Tidalarr** under **Settings → Indexers** and **Settings → Download Clients**.
 3. Complete the Tidal OAuth 2.0 PKCE sign-in from the plugin settings.
 
