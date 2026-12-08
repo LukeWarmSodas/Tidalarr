@@ -115,6 +115,8 @@
       <Link>plugin.json</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <!-- The .NET 10 host lacks ProtectedData; merge the small package assembly so the plugin ALC can resolve it without a sidecar/deps.json. -->
+    <PluginPackagingAdditionalMerge Include="$(TargetDir)System.Security.Cryptography.ProtectedData.dll" />
   </ItemGroup>
 
   <!-- ILRepack: Import task definition from NuGet package -->

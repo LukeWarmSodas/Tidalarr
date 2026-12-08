@@ -15,6 +15,7 @@ Lidarr.Plugin.Tidalarr.dll
 plugin.json
 
 [FORBIDDEN]
+System.Security.Cryptography.ProtectedData.dll
 # Host-provided contract assemblies -- including these causes type-identity conflicts
 FluentValidation.dll
 Microsoft.Extensions.DependencyInjection.Abstractions.dll
