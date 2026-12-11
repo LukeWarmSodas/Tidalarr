@@ -2,7 +2,7 @@
 
 Tidalarr is a Lidarr plugin that indexes and downloads lossless and hi-res audio from the [Tidal](https://tidal.com) streaming service. It ships as a single merged DLL (`Lidarr.Plugin.Tidalarr.dll`) targeting `net10.0`.
 
-- **Version**: 1.3.3
+- **Version**: 1.3.4
 - **Repository**: <https://github.com/LukeWarmSodas/Tidalarr/tree/net10>
 - **License**: [MIT](LICENSE)
 

@@ -11,11 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Write the album's primary artist as ALBUMARTIST on every track. Tracks with featured artists (e.g. "Sunshine" on Steve Lacy's *Gemini Rights*) no longer get their own artist list as album artist, which split albums on Lidarr import. Applies to plugin downloads and TidalCLI.
 - Use the slash-free `net10` release tree so Lidarr can match the fork's release when checking plugins.
 - Merge the `ProtectedData` runtime assembly into the plugin because Lidarr's .NET 10 host doesn't provide it and the plugin load context needs a single-file payload.
 
 ### Changed
 
+- Bump the fork release to 1.3.4 for the album artist tag fix.
 - Bump the fork release to 1.3.3 and point install/update metadata to the `net10` branch.
 
 - Retarget the plugin and build artifacts to .NET 10 for Lidarr nightly, while keeping the forked Common library multi-targeted for .NET 8 and .NET 10.
