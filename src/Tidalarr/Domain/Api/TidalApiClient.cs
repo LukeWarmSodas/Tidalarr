@@ -196,7 +196,8 @@ public class TidalApiClient(HttpClient httpClient, ITidalAuth authService, IStre
             AvailableQualities: album.AvailableQualities,
             ReleaseDate: album.ReleaseDate,
             CoverArtId: album.CoverArtId,
-            IsAvailable: album.IsAvailable);
+            IsAvailable: album.IsAvailable,
+            PrimaryArtistId: album.PrimaryArtistId);
     }
     public async Task<List<TidalAlbumInfo>> GetFavoriteAlbumsAsync(CancellationToken cancellationToken = default)
     {
