@@ -92,7 +92,8 @@ public class TidalDownloadClient(
     protected override async Task<StreamingTrack> GetTrackAsync(string trackId)
     {
         TidalTrackInfo tidalTrack = await this._apiClient.GetTrackAsync(trackId).ConfigureAwait(false);
-        return this._mapper.ToStreamingTrack(tidalTrack)!;
+        TidalAlbumInfo? tidalAlbum = await TidalModule.TryGetAlbumAsync(this._apiClient, tidalTrack.AlbumId).ConfigureAwait(false);
+        return this._mapper.ToStreamingTrack(tidalTrack, tidalAlbum)!;
     }
 
     protected override async Task<string> GetStreamUrlAsync(string trackId, string quality)

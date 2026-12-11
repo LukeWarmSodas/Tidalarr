@@ -27,6 +27,10 @@ public class TidalModelMapper
                 Id = primaryArtistId,
                 Name = artistName
             },
+            // Album artist must be the same for every track on a release, so it is never the joined
+            // per-track artist list (featured artists would split the album on Lidarr import). Without
+            // album context the best stand-in is the track's primary artist; callers that know the
+            // album should use ToStreamingTrack(track, album) so the album's own primary artist wins.
             Album = new StreamingAlbum
             {
                 Id = track.AlbumId ?? string.Empty,
@@ -34,7 +38,7 @@ public class TidalModelMapper
                 Artist = new StreamingArtist
                 {
                     Id = primaryArtistId,
-                    Name = artistName
+                    Name = primaryArtistName
                 }
             },
             TrackNumber = track.TrackNumber,
@@ -59,6 +63,40 @@ public class TidalModelMapper
         streaming.ExternalIds["tidal"] = streaming.Id;
         // MusicBrainz id not available from DTOs; leave default unless provided elsewhere
         return streaming;
+    }
+
+    /// <summary>
+    /// Maps a track together with the album it belongs to. The track's <see cref="StreamingTrack.Album"/>
+    /// is the album itself, with the album's primary artist as <see cref="StreamingAlbum.Artist"/> and any
+    /// other album artists in <see cref="StreamingAlbum.AdditionalArtists"/>. This is what the tag writer
+    /// uses for ALBUMARTIST, so every track of a release gets the same value even when a track has
+    /// featured artists. If <paramref name="album"/> is null or is a different album, this falls back to
+    /// <see cref="ToStreamingTrack(TidalTrackInfo)"/>.
+    /// </summary>
+    public StreamingTrack ToStreamingTrack(TidalTrackInfo track, TidalAlbumInfo? album)
+    {
+        StreamingTrack streaming = ToStreamingTrack(track);
+        if (album is null
+            || (!string.IsNullOrEmpty(track.AlbumId) && !string.Equals(track.AlbumId, album.Id, StringComparison.Ordinal)))
+        {
+            return streaming;
+        }
+
+        streaming.Album = ToAlbumArtistContext(album);
+        return streaming;
+    }
+
+    private StreamingAlbum ToAlbumArtistContext(TidalAlbumInfo album)
+    {
+        StreamingAlbum context = ToStreamingAlbum(album);
+        List<string> albumArtists = [.. (album.Artists ?? []).Where(a => !string.IsNullOrWhiteSpace(a))];
+        context.Artist = new StreamingArtist
+        {
+            Id = context.Artist?.Id ?? string.Empty,
+            Name = albumArtists.FirstOrDefault() ?? UnknownArtist
+        };
+        context.AdditionalArtists = [.. albumArtists.Skip(1).Select(name => new StreamingArtist { Id = name, Name = name })];
+        return context;
     }
 
     /// <summary>
@@ -177,7 +215,7 @@ public class TidalModelMapper
 
     public List<StreamingTrack> ToStreamingTracks(TidalAlbumInfo album)
     {
-        StreamingAlbum streamingAlbum = ToStreamingAlbum(album);
+        StreamingAlbum streamingAlbum = ToAlbumArtistContext(album);
         return [.. (album.Tracks ?? []).Select(track =>
         {
             StreamingTrack streamingTrack = ToStreamingTrack(track);

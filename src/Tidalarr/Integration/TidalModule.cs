@@ -429,7 +429,12 @@ public class TidalModule : StreamingPluginModule
 
         async Task<StreamingTrack> getTrack(string id)
         {
-            return mapper.ToStreamingTrack(await api.GetTrackAsync(id));
+            TidalTrackInfo track = await api.GetTrackAsync(id);
+            // Attach the track's album so ALBUMARTIST is the album's primary artist on every track,
+            // not this track's own artist list (which includes featured artists and splits albums
+            // on Lidarr import). GetAlbumAsync is cached, so this is one request per album.
+            TidalAlbumInfo? album = await TryGetAlbumAsync(api, track.AlbumId);
+            return mapper.ToStreamingTrack(track, album);
         }
 
         async Task<IReadOnlyList<string>> getTrackIds(string id)
@@ -460,6 +465,27 @@ public class TidalModule : StreamingPluginModule
             metadataApplier: null,
             postProcessor: postProcessor,
             telemetrySink: telemetrySink);
+    }
+
+    /// <summary>
+    /// Fetches album details for tagging. Returns null instead of failing the track download when
+    /// the album can't be loaded; the mapper then falls back to the track's primary artist.
+    /// </summary>
+    internal static async Task<TidalAlbumInfo?> TryGetAlbumAsync(ITidalCore api, string? albumId)
+    {
+        if (string.IsNullOrWhiteSpace(albumId))
+        {
+            return null;
+        }
+
+        try
+        {
+            return await api.GetAlbumAsync(albumId).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return null;
+        }
     }
 
     /// <summary>
