@@ -102,7 +102,10 @@ internal static class CliMetadataWriter
         tagFile.Tag.Title = track.Title;
         tagFile.Tag.Album = album.Title;
         tagFile.Tag.Performers = track.Artists?.ToArray() ?? [];
-        tagFile.Tag.AlbumArtists = album.Artists?.ToArray() ?? [];
+        // One album artist (the album's primary artist) for every track, so featured artists never
+        // end up in ALBUMARTIST and split the release on import.
+        string? primaryAlbumArtist = album.Artists?.FirstOrDefault(a => !string.IsNullOrWhiteSpace(a));
+        tagFile.Tag.AlbumArtists = primaryAlbumArtist is null ? [] : [primaryAlbumArtist];
         if (track.TrackNumber > 0)
         {
             tagFile.Tag.Track = (uint)track.TrackNumber;
